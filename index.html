@@ -1,77 +1,79 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171719"><title>Для Вики ❤️</title>
+<meta name="theme-color" content="#202024"><title>Для Вики ❤️</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{background:#202024;color:#f8edf0;font-family:Georgia,serif;transition:background 2.5s ease}
-body.romantic{background:radial-gradient(ellipse at center,#87364d 0%,#642638 48%,#3d1724 100%)}
-#stage{position:fixed;inset:0;display:grid;place-items:center;padding:24px;overflow:hidden}
-#intro{position:relative;z-index:5;width:min(100%,560px);text-align:center;transition:opacity .7s,transform .7s}
+body.romantic{background:radial-gradient(ellipse at 50% 42%,#87364d 0%,#642638 54%,#3d1724 100%)}
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 24px;transition:opacity .7s,transform .7s}
 #intro.hide{opacity:0;transform:scale(.96);pointer-events:none}
 .kicker{font:11px system-ui;letter-spacing:.28em;text-transform:uppercase;color:#aaa5a8;margin-bottom:22px}
 h1{font-size:clamp(29px,7vw,46px);font-weight:400;line-height:1.2;margin:0 0 18px}
 #intro p{font-size:clamp(16px,4vw,20px);line-height:1.5;color:#c2b9bd;margin:0 auto 28px}
 button{border:1px solid #c18a9b;background:#ffffff0c;color:#fff0f4;border-radius:999px;padding:15px 28px;font:14px system-ui;cursor:pointer}
-#heartCanvas{position:fixed;z-index:2;inset:0;width:100vw;height:100vh;display:block;opacity:0;pointer-events:none;transition:opacity 2s}
-#flash{position:fixed;z-index:4;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:clamp(28px,7vw,54px);color:#fff0f4;text-shadow:0 0 25px #ffb4c7;opacity:0;pointer-events:none}
-#finalText{position:fixed;z-index:6;left:0;right:0;bottom:max(8vh,42px);padding:0 16px;text-align:center;opacity:0;transition:opacity 1.8s;pointer-events:none;text-shadow:0 2px 20px #260b15}
+#flash{position:fixed;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:clamp(28px,7vw,54px);color:#fff0f4;text-shadow:0 0 25px #ffb4c7;opacity:0;pointer-events:none}
+#heart{position:fixed;z-index:2;inset:8vh 0 16vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;opacity:0;transition:opacity 2s}
+#heart.visible{opacity:1}
+.heart-row{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.9vw,9px);height:clamp(17px,3.7vh,27px);overflow:visible;white-space:nowrap}
+.heart-row span{display:inline-block;font-size:clamp(9px,2.35vw,15px);line-height:1;color:#ffe0e8;text-shadow:0 0 10px #ff9db8;opacity:0;transform:translateY(5px);transition:opacity .55s ease,transform .55s ease}
+.heart-row span.on{opacity:1;transform:translateY(0)}
+#finalText{position:fixed;z-index:10;left:0;right:0;bottom:max(5vh,35px);padding:0 16px;text-align:center;opacity:0;transition:opacity 1.8s;pointer-events:none;text-shadow:0 2px 20px #260b15}
 #finalText.visible{opacity:1}
-#finalText strong{display:block;font-size:clamp(22px,5.4vw,36px);font-weight:400}
+#finalText strong{display:block;font-size:clamp(22px,5.4vw,36px);font-weight:400;color:#fff0f4}
 #finalText span{display:block;margin-top:10px;color:#f5cbd6;font-size:clamp(14px,3.5vw,18px);font-style:italic}
-#fallbackHeart{position:fixed;z-index:3;inset:0;display:none;place-items:center;pointer-events:none}
-#fallbackHeart .shape{font-size:clamp(11px,2.4vw,18px);line-height:1.3;white-space:pre;text-align:center;color:#ffe1e9;text-shadow:0 0 12px #ff9eb5}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div id="stage">
+</style></head><body>
 <section id="intro"><div class="kicker">маленький сюрприз для тебя</div><h1>Солнышко, тут кое-что для тебя ❤️</h1><p>Нажми на кнопку. Я кое-что приготовил, и очень хочу, чтобы ты это увидела.</p><button id="start">Нажми, это для тебя</button></section>
-</div>
-<canvas id="heartCanvas"></canvas><div id="flash"></div>
-<div id="fallbackHeart"><div class="shape" id="shapeWords"></div></div>
+<div id="flash"></div><div id="heart" aria-label="Сердце из слов"></div>
 <div id="finalText"><strong>Я тебя очень сильно люблю, Вика ❤️</strong><span>На любом языке мира — только ты.</span></div>
 <script>
 (function(){
 const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Я тебе кохаю","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Kocham cię","Eu te amo","Ik hou van jou","Jeg elsker deg","Σ’ αγαπώ","Miluji tě","Aš tave myliu","Te iubesc","אני אוהב אותך","Nakupenda","Mahal kita","Volim te","Обичам те","T’estimo","Ljubim te","Mi amas vin","Szeretlek","Te dua","Ninakupenda","Ngiyakuthanda","Ma armastan sind","Jag älskar dig","Rakastan sinua","愛してるよ","사랑해요","我愛你","Mon amour","Te quiero"];
-const intro=document.getElementById("intro"),flash=document.getElementById("flash"),canvas=document.getElementById("heartCanvas"),finalText=document.getElementById("finalText");
-const ctx=canvas.getContext("2d");let started=false,W=0,H=0,items=[];
-function inside(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
-function setup(){
- const dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
- canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
- items=[];const scale=Math.min(W*.39,H*.34),cx=W/2,cy=H*.43,gap=Math.max(.10,Math.min(.16,22/scale));let n=0;
- for(let y=-1.05;y<=1.06;y+=gap){
-  let left=2,right=-2;for(let x=-1.3;x<=1.3;x+=.01){if(inside(x,y)){left=Math.min(left,x);right=Math.max(right,x)}}
-  if(right<=left)continue;
-  const size=Math.max(10,Math.min(16,scale*.038));ctx.font="bold "+size+"px Georgia";
-  let x=cx+left*scale+2,end=cx+right*scale-2;
-  while(x<end){const word=phrases[n++%phrases.length],w=ctx.measureText(word+"  ").width;if(x+w>end)break;items.push({word,x,y:cy+y*scale,size});x+=w}
- }
+const heart=document.getElementById("heart"),flash=document.getElementById("flash"),intro=document.getElementById("intro"),finalText=document.getElementById("finalText");
+let begun=false;
+function buildHeart(){
+ heart.innerHTML="";
+ const rows=[
+  {w:42,n:2,gap:true},{w:58,n:3},{w:74,n:4},{w:88,n:5},{w:98,n:5},
+  {w:100,n:6},{w:94,n:6},{w:84,n:5},{w:72,n:4},{w:58,n:4},
+  {w:44,n:3},{w:30,n:2},{w:16,n:1}
+ ];
+ let index=0;const spans=[];
+ rows.forEach((r,rowIndex)=>{
+  const row=document.createElement("div");row.className="heart-row";row.style.width=r.w+"%";
+  if(r.gap){
+   const left=document.createElement("div"),right=document.createElement("div");
+   [left,right].forEach(part=>{part.style.display="flex";part.style.gap="4px";part.style.justifyContent="center";part.style.width="48%"});
+   for(let j=0;j<2;j++){const s=document.createElement("span");s.textContent=phrases[index++%phrases.length];left.appendChild(s);spans.push(s)}
+   for(let j=0;j<2;j++){const s=document.createElement("span");s.textContent=phrases[index++%phrases.length];right.appendChild(s);spans.push(s)}
+   row.style.justifyContent="space-between";row.append(left,right);
+  }else{
+   for(let j=0;j<r.n;j++){const s=document.createElement("span");s.textContent=phrases[index++%phrases.length];row.appendChild(s);spans.push(s)}
+  }
+  heart.appendChild(row);
+ });
+ return spans;
 }
-function paint(progress){
- ctx.clearRect(0,0,W,H);const count=Math.max(0,Math.ceil(items.length*progress));
- for(let i=0;i<count;i++){const q=items[i];ctx.save();ctx.globalAlpha=i>count-6?.35+.65*(i-(count-6))/5:1;ctx.font="bold "+q.size+"px Georgia";ctx.textBaseline="middle";ctx.fillStyle=["#ffe7ed","#ffcbd7","#ffb5c7"][i%3];ctx.shadowColor="#ff9db8";ctx.shadowBlur=9;ctx.fillText(q.word,q.x,q.y);ctx.restore()}
+function revealHeart(){
+ document.body.classList.add("romantic");
+ heart.classList.add("visible");
+ const spans=buildHeart();
+ const duration=7000,step=duration/spans.length;
+ spans.forEach((span,i)=>setTimeout(()=>span.classList.add("on"),i*step+80));
+ setTimeout(()=>finalText.classList.add("visible"),duration+900);
 }
-function fallback(){
- const lines=["          ♥","       ♥ ♥ ♥ ♥","    ♥ ♥ ♥ ♥ ♥ ♥ ♥","  ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥","    ♥ ♥ ♥ ♥ ♥ ♥ ♥","       ♥ ♥ ♥","          ♥"];
- document.getElementById("shapeWords").textContent=lines.map((line,i)=>line.replace(/♥/g,phrases[(i*4)%phrases.length])).join("\n");
- document.getElementById("fallbackHeart").style.display="grid";
-}
-function reveal(){
- document.body.classList.add("romantic");canvas.style.opacity="1";canvas.style.zIndex="2";
- try{setup();paint(0);const start=performance.now(),duration=7000;
-  function frame(now){const p=Math.min(1,(now-start)/duration),e=p*p*(3-2*p);paint(e);if(p<1)requestAnimationFrame(frame);else{paint(1);finalText.classList.add("visible")}}
-  requestAnimationFrame(frame);
- }catch(e){fallback();finalText.classList.add("visible")}
-}
-function run(){
- if(started)return;started=true;intro.classList.add("hide");
- const start=performance.now();let i=0;
- function tick(now){if(now-start>=5000){flash.style.opacity="0";reveal();return}
+function start(){
+ if(begun)return;begun=true;intro.classList.add("hide");
+ const started=performance.now();let i=0;
+ function change(now){
+  if(now-started>=5000){flash.style.opacity="0";revealHeart();return}
   flash.textContent=phrases[i++%phrases.length];flash.style.opacity="1";
-  setTimeout(()=>flash.style.opacity="0",60);setTimeout(()=>requestAnimationFrame(tick),90)}
- requestAnimationFrame(tick);
+  setTimeout(()=>flash.style.opacity="0",65);
+  setTimeout(()=>requestAnimationFrame(change),95);
+ }
+ requestAnimationFrame(change);
 }
-document.getElementById("start").addEventListener("click",run);
-window.addEventListener("resize",()=>{if(!started)setup()});
-setup();
+document.getElementById("start").addEventListener("click",start);
 })();
 </script></body></html>
