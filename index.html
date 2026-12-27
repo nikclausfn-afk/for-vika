@@ -90,18 +90,19 @@ function drawHeart(progress){
  ctx.clearRect(0,0,width,height);
  if(!heartWords.length) buildHeart();
  const total=heartWords.length;
- for(let i=0;i<total;i++){
+ if(!total)return;
+ const visible=Math.min(total,Math.ceil(total*progress));
+ for(let i=0;i<visible;i++){
   const w=heartWords[i];
-  const local=Math.max(0,Math.min(1,(progress*total-i)/Math.max(1,total*.035)));
-  if(local<=0)continue;
-  const hue=345+(i%8)*3;
+  const fadeStart=Math.max(0,visible-5);
+  const alpha=i>=fadeStart?Math.max(.25,Math.min(1,(visible-i)/5)):1;
   ctx.save();
-  ctx.globalAlpha=local;
-  ctx.font="600 "+w.size+"px Georgia,serif";
+  ctx.globalAlpha=alpha;
+  ctx.font="bold "+w.size+"px Georgia,serif";
   ctx.textBaseline="middle";
-  ctx.fillStyle="hsl("+hue+",78%,"+(78+(i%3)*4)+"%)";
-  ctx.shadowColor="rgba(255,150,180,.42)";
-  ctx.shadowBlur=10;
+  ctx.fillStyle=["#ffe5eb","#ffc5d2","#ffafc1","#f9d9e2"][i%4];
+  ctx.shadowColor="rgba(255,175,195,.65)";
+  ctx.shadowBlur=12;
   ctx.fillText(w.text,w.x,w.y);
   ctx.restore();
  }
@@ -130,6 +131,9 @@ function startSurprise(){
 }
 function beginReveal(){
  document.body.classList.add("romantic");
+ canvas.style.opacity="1";
+ canvas.style.zIndex="1";
+ buildHeart();
  drawHeart(0);
  const revealStart=performance.now();
  const revealDuration=7000;
@@ -138,7 +142,7 @@ function beginReveal(){
   const eased=raw*raw*(3-2*raw);
   drawHeart(eased);
   if(raw<1)requestAnimationFrame(reveal);
-  else finalText.classList.add("visible");
+  else { drawHeart(1); finalText.classList.add("visible"); }
  }
  requestAnimationFrame(reveal);
 }
