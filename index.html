@@ -28,19 +28,38 @@ for(let py=-1.12;py<=1.12;py+=.052){
  let xs=[];for(let px=-1.32;px<=1.32;px+=.008)if(inside(px,py))xs.push(px);
  if(xs.length>3)rows.push({y:py,left:xs[0],right:xs[xs.length-1]});
 }
-let row=0,phraseIndex=0;
-function drawNext(){
- if(row>=rows.length)return;
- const r=rows[row],cy=H*(.49-r.y*.39),left=W*(.5+r.left*.38),right=W*(.5+r.right*.38);
+let phraseIndex=0;
+const words=[];
+for(const r of rows){
+ const cy=H*(.49-r.y*.39),left=W*(.5+r.left*.38),right=W*(.5+r.right*.38);
  const fontSize=cy<145?17:cy>620?17:19;
  ctx.font=`600 ${fontSize}px Georgia, serif`;ctx.textBaseline="middle";
- let x=left+3;while(x<right-5){const word=phrases[phraseIndex++%phrases.length];const width=ctx.measureText(word+"  ·  ").width;
- if(x+width>right+8)break;
- const hue=150+(phraseIndex%6)*10;ctx.fillStyle=`hsla(${hue}, 72%, ${68+(phraseIndex%3)*5}%, .97)`;
- ctx.fillText(word,x,cy);x+=width;
+ let x=left+3;
+ while(x<right-5){
+  const word=phrases[phraseIndex++%phrases.length],width=ctx.measureText(word+"  ·  ").width;
+  if(x+width>right+8)break;
+  const hue=150+(phraseIndex%6)*10;
+  words.push({word,x,y:cy,fontSize,hue,light:68+(phraseIndex%3)*5,angle:(Math.atan2(cy-H*.49,x+width/2-W*.5)+Math.PI/2+Math.PI*2)%(Math.PI*2)});
+  x+=width;
  }
- row++;requestAnimationFrame(drawNext);
 }
-drawNext();
+words.sort((a,b)=>a.angle-b.angle);
+const duration=7500;
+let started=null;
+function animateHeart(timestamp){
+ if(started===null)started=timestamp;
+ const progress=Math.min((timestamp-started)/duration,1);
+ const limit=progress*Math.PI*2;
+ ctx.clearRect(0,0,W,H);
+ for(const item of words){
+  if(item.angle>limit)break;
+  ctx.font=`600 ${item.fontSize}px Georgia, serif`;
+  ctx.textBaseline="middle";
+  ctx.fillStyle=`hsla(${item.hue}, 72%, ${item.light}%, .97)`;
+  ctx.fillText(item.word,item.x,item.y);
+ }
+ if(progress<1)requestAnimationFrame(animateHeart);
+}
+requestAnimationFrame(animateHeart);
 document.getElementById("more").onclick=()=>{document.getElementById("extra").textContent="На каком бы языке я ни говорил, смысл всегда один: я выбираю тебя. Каждый день. ❤️";document.getElementById("more").textContent="Всегда твой ❤️"};
 </script></body></html>
