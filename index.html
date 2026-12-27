@@ -4,21 +4,43 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100914">
 <title>Для Вики ❤️</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 16px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 42%,#421b38,#1b1020 48%,#09080f);color:#ffe8ef;font-family:Georgia,serif}
-body:before,body:after{content:"";position:fixed;width:38vmax;height:38vmax;border-radius:50%;filter:blur(90px);opacity:.2;pointer-events:none;animation:float 12s ease-in-out infinite alternate}body:before{background:#e83e83;top:-20vmax;left:-15vmax}body:after{background:#8149c6;right:-20vmax;bottom:-20vmax;animation-delay:-6s}
-@keyframes float{to{transform:translate(9vw,8vh) scale(1.2)}}main{width:min(760px,100%);text-align:center;position:relative;z-index:1}.eyebrow{font:11px system-ui;letter-spacing:.35em;text-transform:uppercase;color:#e9a9c1;animation:up 1s .3s both}h1{font-size:clamp(36px,8vw,66px);font-weight:400;line-height:1.08;margin:18px 0 8px;animation:up 1s .6s both}h1 span{color:#ff8db4;font-style:italic}.intro{font:14px system-ui;color:#d6b7c7;animation:up 1s 1s both}
-.heart{width:min(440px,90vw);height:min(390px,78vw);min-height:270px;margin:20px auto;position:relative;display:grid;place-items:center}svg{width:100%;height:100%;overflow:visible}.outline{fill:none;stroke:#ff7ba9;stroke-width:2.5;stroke-dasharray:1500;stroke-dashoffset:1500;filter:drop-shadow(0 0 12px #ff4f91);animation:draw 3.5s 1s ease forwards,pulse 2.4s 5s ease-in-out infinite}@keyframes draw{to{stroke-dashoffset:0}}@keyframes pulse{50%{filter:drop-shadow(0 0 24px #ff4f91);opacity:.7}}
-.words{position:absolute;inset:12% 7%;display:flex;align-content:center;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 11px;pointer-events:none}.word{font-size:clamp(11px,2.3vw,16px);color:#ffd4e3;opacity:0;transform:translateY(8px);animation:appear .8s ease forwards;white-space:nowrap;text-shadow:0 0 12px #ff6b9d}@keyframes appear{to{opacity:.92;transform:none}}
-.message{margin:8px auto 0;animation:up 1s 5s both}.message p{margin:8px 0;font-size:clamp(20px,4.5vw,30px);line-height:1.35}.message .small{font-size:clamp(14px,3vw,18px);color:#e6b7ca;font-style:italic}
-button{margin-top:24px;border:1px solid #ff8db4;background:#ffffff0b;color:#ffe5ee;border-radius:999px;padding:13px 24px;font:14px system-ui;cursor:pointer;transition:.25s;animation:up 1s 6s both}button:hover{background:#ff6b9d22;transform:translateY(-2px);box-shadow:0 0 25px #ff6b9d30}#extra{min-height:50px;margin-top:16px;color:#ffb6ce;font-size:18px;font-style:italic}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style></head><body><main>
-<div class="eyebrow">маленькое послание для одного человека</div><h1>Вика, ты — <span>моё</span> чудо</h1><div class="intro">если бы любовь можно было сказать на всех языках мира…</div>
-<div class="heart"><svg viewBox="0 0 400 350" aria-hidden="true"><path class="outline" d="M200 320 C165 285 28 196 28 105 C28 20 139 3 200 91 C261 3 372 20 372 105 C372 196 235 285 200 320Z"/></svg><div class="words" id="words"></div></div>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:34px 14px 48px;display:flex;justify-content:center;text-align:center;color:#ffe8ef;background:radial-gradient(ellipse at 50% 35%,#51203f 0,#211222 48%,#09080f 100%);font-family:Georgia,serif;overflow-x:hidden}
+main{width:min(850px,100%);position:relative;z-index:1}.tag{font:11px system-ui;letter-spacing:.32em;text-transform:uppercase;color:#e8a9c3}h1{font-size:clamp(36px,8vw,66px);font-weight:400;line-height:1.08;margin:18px 0 10px}h1 em{color:#ff8db4}.lead{font:14px system-ui;color:#d8b9c9}
+#heart{display:block;width:min(680px,100%);height:auto;margin:8px auto 0;filter:drop-shadow(0 0 13px #e84a83aa)}
+.message{margin:0 auto 10px}.message p{margin:8px 0;font-size:clamp(21px,4.8vw,31px);line-height:1.3}.message .small{font-size:clamp(14px,3vw,18px);color:#e6b7ca;font-style:italic}
+button{margin-top:20px;border:1px solid #ff8db4;background:#ffffff0b;color:#ffe5ee;border-radius:999px;padding:13px 24px;font:14px system-ui;cursor:pointer;transition:.25s}button:active{transform:scale(.97)}button:hover{background:#ff6b9d22;box-shadow:0 0 25px #ff6b9d30}#extra{min-height:54px;margin:16px auto 0;max-width:560px;color:#ffb6ce;font-size:18px;font-style:italic;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body><main>
+<div class="tag">для самого дорогого человека</div>
+<h1>Вика, ты — <em>моё</em> чудо</h1>
+<div class="lead">Я собрал эти слова, чтобы они сказали главное без единого контура.</div>
+<canvas id="heart" width="900" height="760" aria-label="Сердце, полностью составленное из фраз «я тебя люблю» на разных языках"></canvas>
 <section class="message"><p>Я тебя очень сильно люблю, солнышко ❤️</p><p class="small">Самой любимой девочке Вике</p></section>
-<button id="more">Нажми на сердечко ❤️</button><div id="extra" aria-live="polite"></div>
-</main><script>
-const phrases=["I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Я тебя люблю","Я тебе кохаю","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Kocham cię","Eu te amo","Ik hou van jou","Jeg elsker deg","Σ’ αγαπώ","Miluji tě","Aš tave myliu","Te iubesc","אני אוהב אותך","Nakupenda","Mahal kita","Volim te","Обичам те","T'estimo","Te quiero","Ljubim te","Я кахаю цябе","Mi amas vin","我愛你","Люблю тебе","Te amo mucho","愛してるよ","Szeretlek","Я тебе люблю"];
-const box=document.getElementById("words");phrases.forEach((p,i)=>{let s=document.createElement("span");s.className="word";s.textContent=p;s.style.animationDelay=(1.5+i*.105)+"s";box.appendChild(s)});
-document.getElementById("more").onclick=()=>{document.getElementById("extra").textContent="И это всё равно лишь малая часть того, как сильно я тебя люблю. Ты — моё самое любимое ❤️";document.getElementById("more").textContent="Люблю тебя, Вика ❤️"};
+<button id="more">Нажми сюда ❤️</button><div id="extra" aria-live="polite"></div>
+</main>
+<script>
+const phrases=["I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Я тебя люблю","Я тебе кохаю","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Kocham cię","Eu te amo","Ik hou van jou","Jeg elsker deg","Σ’ αγαπώ","Miluji tě","Aš tave myliu","Te iubesc","אני אוהב אותך","Nakupenda","Mahal kita","Volim te","Обичам те","T'estimo","Te quiero","Ljubim te","Я кахаю цябе","Mi amas vin","我愛你","Szeretlek","Люблю тебе","Te amo mucho","愛してるよ","Я тебя люблю","I love you so much","Mon amour"];
+const canvas=document.getElementById("heart"),ctx=canvas.getContext("2d");
+const W=canvas.width,H=canvas.height, rows=[];
+function inside(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
+for(let py=-1.12;py<=1.12;py+=.052){
+ let xs=[];for(let px=-1.32;px<=1.32;px+=.008)if(inside(px,py))xs.push(px);
+ if(xs.length>3)rows.push({y:py,left:xs[0],right:xs[xs.length-1]});
+}
+let row=0,phraseIndex=0;
+function drawNext(){
+ if(row>=rows.length)return;
+ const r=rows[row],cy=H*(.49-r.y*.39),left=W*(.5+r.left*.38),right=W*(.5+r.right*.38);
+ const fontSize=cy<145?17:cy>620?17:19;
+ ctx.font=`600 ${fontSize}px Georgia, serif`;ctx.textBaseline="middle";
+ let x=left+3;while(x<right-5){const word=phrases[phraseIndex++%phrases.length];const width=ctx.measureText(word+"  ·  ").width;
+ if(x+width>right+8)break;
+ const hue=330+(phraseIndex%5)*4;ctx.fillStyle=`hsla(${hue}, 90%, ${76+(phraseIndex%3)*4}%, .96)`;
+ ctx.fillText(word,x,cy);x+=width;
+ }
+ row++;requestAnimationFrame(drawNext);
+}
+drawNext();
+document.getElementById("more").onclick=()=>{document.getElementById("extra").textContent="На каком бы языке я ни говорил, смысл всегда один: я выбираю тебя. Каждый день. ❤️";document.getElementById("more").textContent="Всегда твой ❤️"};
 </script></body></html>
