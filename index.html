@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4a1725"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Для Вики ❤️</title>
+<meta name="theme-color" content="#77777b"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Для Вики ❤️</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#77777b!important;color-scheme:dark}
 body{position:fixed;inset:0;background:#77777b;color:#f8edf0;font-family:Georgia,serif;transition:background 2.5s ease;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-body.romantic{background:radial-gradient(ellipse at 50% 42%,#87364d 0%,#642638 54%,#3d1724 100%)!important}
+body.sequence{background:#77777b!important}body.romantic{background:radial-gradient(ellipse at 50% 42%,#87364d 0%,#642638 54%,#3d1724 100%)!important}
 #intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 24px;transition:opacity .7s,transform .7s}
 #intro.hide{opacity:0;transform:scale(.96);pointer-events:none}
 .kicker{font:11px system-ui;letter-spacing:.28em;text-transform:uppercase;color:#aaa5a8;margin-bottom:22px}
@@ -80,6 +80,7 @@ function buildHeart(){
  return spans;
 }
 function revealHeart(){
+ document.body.classList.remove("sequence");
  document.body.classList.add("romantic");
  heart.classList.add("visible");
  const spans=buildHeart();
@@ -101,7 +102,7 @@ function revealHeart(){
  });
 }
 function start(){
- if(begun)return;begun=true;intro.classList.add("hide");
+ if(begun)return;begun=true;document.body.classList.add("sequence");intro.classList.add("hide");
  const started=performance.now();let i=0;
  function change(now){
   if(now-started>=5000){flash.style.opacity="0";revealHeart();return}
