@@ -15,8 +15,8 @@ button{border:1px solid #c18a9b;background:#ffffff0c;color:#fff0f4;border-radius
 #flash{position:fixed;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:clamp(28px,7vw,54px);color:#fff0f4;text-shadow:0 0 25px #ffb4c7;opacity:0;pointer-events:none}
 #heart{position:fixed;z-index:2;top:max(5vh,env(safe-area-inset-top));bottom:max(19vh,env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;transition:opacity 2s}
 #heart.visible{opacity:1}
-.heart-row{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.9vw,9px);height:clamp(15px,3.15vh,24px);overflow:visible;white-space:nowrap}.heart-part{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.8vw,7px);min-width:0}
-.heart-row span{display:inline-block;font-size:clamp(9px,2.35vw,15px);line-height:1;color:#ffe0e8;text-shadow:0 0 10px #ff9db8;opacity:0;transform:translateY(5px);transition:opacity .55s ease,transform .55s ease}
+.heart-row{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.9vw,9px);height:clamp(17px,3.35vh,26px);overflow:visible;white-space:nowrap}.heart-part{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.55vw,6px);min-width:0}.heart-part{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.8vw,7px);min-width:0}
+.heart-row span{display:inline-block;font-size:clamp(8px,2.05vw,13px);line-height:1;color:#ffe0e8;text-shadow:0 0 10px #ff9db8;opacity:0;transform:translateY(5px);transition:opacity .55s ease,transform .55s ease}
 .heart-row span.on{opacity:1;transform:translateY(0)}
 #finalText{position:fixed;z-index:10;left:0;right:0;bottom:max(5vh,35px);padding:0 16px;text-align:center;opacity:0;transition:opacity 1.8s;pointer-events:none;text-shadow:0 2px 20px #260b15}
 #finalText.visible{opacity:1}
@@ -35,32 +35,46 @@ let begun=false;
 function buildHeart(){
  heart.innerHTML="";
  const rows=[
-  {w:54,parts:[.44,.44],counts:[1,1]},
-  {w:70,parts:[.46,.46],counts:[2,2]},
-  {w:86,parts:[1],counts:[5]},
-  {w:98,parts:[1],counts:[6]},
-  {w:100,parts:[1],counts:[6]},
-  {w:98,parts:[1],counts:[6]},
-  {w:92,parts:[1],counts:[6]},
-  {w:84,parts:[1],counts:[5]},
-  {w:74,parts:[1],counts:[5]},
-  {w:64,parts:[1],counts:[4]},
-  {w:54,parts:[1],counts:[4]},
-  {w:44,parts:[1],counts:[3]},
-  {w:34,parts:[1],counts:[2]},
-  {w:24,parts:[1],counts:[2]},
-  {w:14,parts:[1],counts:[1]}
+  {w:82,split:true,n:1},
+  {w:88,split:true,n:1},
+  {w:94,split:true,n:2},
+  {w:100,n:6},
+  {w:100,n:7},
+  {w:96,n:7},
+  {w:88,n:6},
+  {w:78,n:5},
+  {w:67,n:5},
+  {w:56,n:4},
+  {w:45,n:3},
+  {w:34,n:2},
+  {w:23,n:2},
+  {w:12,n:1}
  ];
  let index=0;const spans=[];
- rows.forEach((r)=>{
-  const row=document.createElement("div");row.className="heart-row";row.style.width=r.w+"%";
-  r.parts.forEach((partWidth,partIndex)=>{
-   const part=document.createElement("div");part.className="heart-part";part.style.width=(partWidth*100)+"%";
-   for(let j=0;j<r.counts[partIndex];j++){
-    const s=document.createElement("span");s.textContent=phrases[index++%phrases.length];part.appendChild(s);spans.push(s);
+ rows.forEach((r,rowIndex)=>{
+  const row=document.createElement("div");row.className="heart-row";
+  row.style.width=r.w+"%";
+  if(r.split){
+   row.style.justifyContent="space-between";
+   const left=document.createElement("div"),right=document.createElement("div");
+   left.className="heart-part";right.className="heart-part";
+   left.style.width="30%";right.style.width="30%";
+   for(let side=0;side<2;side++){
+    const part=side===0?left:right;
+    for(let j=0;j<r.n;j++){
+     const s=document.createElement("span");s.textContent=phrases[index++%phrases.length];
+     part.appendChild(s);spans.push(s);
+    }
+   }
+   row.append(left,right);
+  }else{
+   const part=document.createElement("div");part.className="heart-part";part.style.width="100%";
+   for(let j=0;j<r.n;j++){
+    const s=document.createElement("span");s.textContent=phrases[index++%phrases.length];
+    part.appendChild(s);spans.push(s);
    }
    row.appendChild(part);
-  });
+  }
   heart.appendChild(row);
  });
  return spans;
