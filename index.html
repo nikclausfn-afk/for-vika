@@ -11,7 +11,7 @@ html,body{margin:0;width:100%;min-height:100%;overflow:hidden}
 body{min-height:100svh;background:#171719;color:#f7e9e9;font-family:Georgia,serif;transition:background 2.8s ease}
 body.romantic{background:#4a1725}
 #stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
-#heartCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease}
+#heartCanvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.8s ease}
 body.romantic #heartCanvas{opacity:1}
 .intro{position:relative;z-index:2;width:min(90%,560px);text-align:center;padding:28px 20px;transition:opacity .8s ease,transform .8s ease}
 .intro.hide{opacity:0;transform:scale(.96);pointer-events:none}
@@ -63,7 +63,7 @@ function resize(){
 function inHeart(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
 function buildHeart(){
  heartWords=[];
- const scale=Math.min(width*.37,height*.43);
+ const scale=Math.min(width*.39,height*.40);
  const centerX=width/2,centerY=height*.46;
  const rowGap=Math.max(15,Math.min(23,scale*.052));
  let index=0;
@@ -88,18 +88,23 @@ function buildHeart(){
 }
 function drawHeart(progress){
  ctx.clearRect(0,0,width,height);
- const visible=Math.floor(heartWords.length*progress);
- for(let i=0;i<visible;i++){
+ if(!heartWords.length) buildHeart();
+ const total=heartWords.length;
+ for(let i=0;i<total;i++){
   const w=heartWords[i];
-  const hue=progress<1?348+(i%5)*3:345+(i%7)*3;
+  const local=Math.max(0,Math.min(1,(progress*total-i)/Math.max(1,total*.035)));
+  if(local<=0)continue;
+  const hue=345+(i%8)*3;
+  ctx.save();
+  ctx.globalAlpha=local;
   ctx.font="600 "+w.size+"px Georgia,serif";
   ctx.textBaseline="middle";
-  ctx.fillStyle="hsla("+hue+",78%,"+(78+(i%3)*4)+"%,.96)";
-  ctx.shadowColor="rgba(255,150,180,.28)";
-  ctx.shadowBlur=8;
+  ctx.fillStyle="hsl("+hue+",78%,"+(78+(i%3)*4)+"%)";
+  ctx.shadowColor="rgba(255,150,180,.42)";
+  ctx.shadowBlur=10;
   ctx.fillText(w.text,w.x,w.y);
+  ctx.restore();
  }
- ctx.shadowBlur=0;
 }
 function startSurprise(){
  if(animationStarted)return;
@@ -125,6 +130,7 @@ function startSurprise(){
 }
 function beginReveal(){
  document.body.classList.add("romantic");
+ drawHeart(0);
  const revealStart=performance.now();
  const revealDuration=7000;
  function reveal(now){
