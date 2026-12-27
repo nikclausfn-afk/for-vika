@@ -20,7 +20,7 @@ button{margin-top:20px;border:1px solid #63cda6;background:#0b2b32aa;color:#e3ff
 <button id="more">Нажми сюда ❤️</button><div id="extra" aria-live="polite"></div>
 </main>
 <script>
-const phrases=["I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Я тебя люблю","Я тебе кохаю","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Kocham cię","Eu te amo","Ik hou van jou","Jeg elsker deg","Σ’ αγαπώ","Miluji tě","Aš tave myliu","Te iubesc","אני אוהב אותך","Nakupenda","Mahal kita","Volim te","Обичам те","T'estimo","Te quiero","Ljubim te","Я кахаю цябе","Mi amas vin","我愛你","Szeretlek","Люблю тебе","Te amo mucho","愛してるよ","Я тебя люблю","I love you so much","Mon amour"];
+const phrases=["Я тебе кохаю","Je t’aime","Ich liebe dich","Ti amo","愛してる","사랑해","我爱你","أحبك","Seni seviyorum","Kocham cię","Eu te amo","Ik hou van jou","Jeg elsker deg","Σ’ αγαπώ","Miluji tě","Aš tave myliu","Te iubesc","אני אוהב אותך","Nakupenda","Mahal kita","Volim te","Обичам те","T’estimo","Ljubim te","Я кахаю цябе","Mi amas vin","Szeretlek","Te dua","Mwen renmen ou","Ninakupenda","Aroha ahau ki a koe","Rwy’n dy garu di","Tha gaol agam ort","Ek is lief vir jou","Ngiyakuthanda","Ke a go rata","Te sakam","Ma armastan sind","Jag älskar dig","Rakastan sinua","Jeg elsker dig","愛してるよ","사랑해요","我愛你","أحبك كثيراً","Te quiero","Mon amour","Te amo","I love you","Я тебя люблю"];
 const canvas=document.getElementById("heart"),ctx=canvas.getContext("2d");
 const W=canvas.width,H=canvas.height, rows=[];
 function inside(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
@@ -44,12 +44,13 @@ for(const r of rows){
  }
 }
 words.sort((a,b)=>a.angle-b.angle);
-const duration=10000;
+const duration=7000;
 let started=null;
 function animateHeart(timestamp){
  if(started===null)started=timestamp;
  const progress=Math.min((timestamp-started)/duration,1);
- const limit=progress*Math.PI*2;
+ const eased=progress*progress*(3-2*progress);
+ const limit=eased*Math.PI*2;
  ctx.clearRect(0,0,W,H);
  for(const item of words){
   if(item.angle>limit)break;
